@@ -12,18 +12,23 @@ import { HttpExceptionFilter } from '../../filters';
 import { dockerSecretGetter, localSecretGetter } from '../../../secrets';
 import { KeyvStoreAdapterFactory } from '../../../keyv';
 
+import { isThrottlingSkipped } from './throttling';
+
 const configModuleLogger: ILogger = NestLogger.fromClass(ConfigModule);
 
 @Module({
   imports: [
     HealthModule,
     SentryModule.forRoot(),
-    ThrottlerModule.forRoot([
-      {
-        ttl: 60000,
-        limit: 30,
-      },
-    ]),
+    ThrottlerModule.forRoot({
+      throttlers: [
+        {
+          ttl: 60000,
+          limit: 30,
+        },
+      ],
+      skipIf: isThrottlingSkipped,
+    }),
     ConfigModule.forRoot({
       isGlobal: true,
       load: [
