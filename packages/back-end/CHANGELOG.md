@@ -1,5 +1,11 @@
 # @ask-ell/back-end
 
+## 1.2.0
+
+### Minor Changes
+
+- [#30](https://github.com/ask-ell/stacks/pull/30) [`b3b36cd`](https://github.com/ask-ell/stacks/commit/b3b36cdfdf4da6f50825c4ace92e5cb85f5bf943) Thanks [@timbitwin](https://github.com/timbitwin)! - The routes are no longer throttled when NODE_ENV is development or test.
+
 ## 1.1.2
 
 ### Patch Changes
