@@ -1,4 +1,4 @@
-import { KeyvStoreAdapter } from 'keyv';
+import { KeyvStorageAdapter } from 'keyv';
 import KeyvSqlite from '@keyv/sqlite';
 import KeyvPostgres from '@keyv/postgres';
 import { ILogger } from '@ask-ell/core';
@@ -11,11 +11,18 @@ import {
   IKeyvStoreAdapterFactory,
 } from './keyv.store.adapter.factory.interface';
 
+/**
+ * Keyv 5 stored entries under this namespace when none was set, Keyv 6 does not.
+ * Setting it on the adapter keeps entries written with Keyv 5 readable.
+ */
+const DEFAULT_NAMESPACE = 'keyv';
+
 export class KeyvStoreAdapterFactory implements IKeyvStoreAdapterFactory {
   private logger: ILogger = NestLogger.fromClass(KeyvStoreAdapterFactory);
 
-  create(options?: CreateKeyvStoreAdapterOptions): KeyvStoreAdapter {
-    const adapter: KeyvStoreAdapter = this.getKeyvStoreAdapter(options);
+  create(options?: CreateKeyvStoreAdapterOptions): KeyvStorageAdapter {
+    const adapter: KeyvStorageAdapter = this.getKeyvStoreAdapter(options);
+    adapter.namespace = DEFAULT_NAMESPACE;
     this.logger.log(
       `Connected to database with adapter "${adapter.constructor.name}"`
     );
@@ -24,7 +31,7 @@ export class KeyvStoreAdapterFactory implements IKeyvStoreAdapterFactory {
 
   private getKeyvStoreAdapter(
     options?: CreateKeyvStoreAdapterOptions
-  ): KeyvStoreAdapter {
+  ): KeyvStorageAdapter {
     const { postgresUri } = options ?? { postgresUri: null };
     if (postgresUri) {
       return new KeyvPostgres({

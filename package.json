@@ -17,8 +17,8 @@
     "@commitlint/cli": "^21.2.2",
     "@commitlint/config-conventional": "^21.2.2",
     "@eslint/js": "^10.0.1",
-    "@keyv/postgres": "^2.2.3",
-    "@keyv/sqlite": "^4.0.8",
+    "@keyv/postgres": "^6.2.0",
+    "@keyv/sqlite": "^6.2.0",
     "@kubernetes/client-node": "^1.4.0",
     "@nestjs/common": "^11.1.7",
     "@nestjs/config": "^4.0.2",
@@ -54,7 +54,7 @@
     "husky": "^9.1.7",
     "jest": "^30.2.0",
     "jsonc-eslint-parser": "^2.1.0",
-    "keyv": "^5.5.3",
+    "keyv": "^6.2.0",
     "lint-staged": "^16.4.0",
     "nx": "^22.6.5",
     "pg": "^8.22.0",
@@ -73,7 +73,6 @@
     "@scarf/scarf": false,
     "@swc/core": true,
     "nx": true,
-    "sqlite3": true,
     "unrs-resolver": true
   },
   "overrides": {
@@ -81,8 +80,9 @@
       "js-yaml": "^5.2.2"
     },
     "nx": {
-      "axios": "^1.18.1",
-      "brace-expansion": "^5.0.8"
+      "axios": "^1.23.0",
+      "brace-expansion": "^5.1.6",
+      "semver": "^7.8.6"
     },
     "@nx/webpack": {
       "less": {
@@ -94,21 +94,17 @@
         }
       }
     },
-    "@keyv/sqlite": {
-      "sqlite3": {
-        "tar": "^7.5.21",
-        "node-gyp": {
-          "tar": "^7.5.21",
-          "make-fetch-happen": {
-            "cacache": {
-              "tar": "^7.5.21"
-            },
-            "http-proxy-agent": {
-              "@tootallnate/once": "^2.0.1"
-            }
-          }
-        }
-      }
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2",
+    "follow-redirects": "^1.16.3",
+    "glob@>=9 <15": "^15.0.20",
+    "minimatch@>=7 <11.0.8": "^11.0.31",
+    "qs": "^6.17.2",
+    "smol-toml": "^1.9.1",
+    "websocket-driver": "^0.8.3",
+    "typedoc": {
+      "minimatch": "^10.2.6"
     }
   },
   "scripts": {

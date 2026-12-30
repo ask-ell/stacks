@@ -1,7 +1,7 @@
 import { CryptoIdFactory } from '@ask-ell/node';
 import { IIdFactory } from '@ask-ell/ddd';
 import { Provider } from '@nestjs/common';
-import Keyv, { KeyvStoreAdapter } from 'keyv';
+import Keyv, { KeyvStorageAdapter } from 'keyv';
 import { KeyvStoreAdapterFactory } from '@ask-ell/back-end';
 
 import {
@@ -22,7 +22,7 @@ export const providers: Provider[] = [
   {
     provide: Keyv,
     useFactory: (keyvStoreAdapterFactory: KeyvStoreAdapterFactory): Keyv => {
-      const keyvStoreAdapter: KeyvStoreAdapter =
+      const keyvStoreAdapter: KeyvStorageAdapter =
         keyvStoreAdapterFactory.create();
       return new Keyv({
         store: keyvStoreAdapter,
