@@ -1,9 +1,9 @@
-import { KeyvStoreAdapter } from 'keyv';
+import { KeyvStorageAdapter } from 'keyv';
 
 export type CreateKeyvStoreAdapterOptions = {
   postgresUri?: string;
 };
 
 export interface IKeyvStoreAdapterFactory {
-  create(options?: CreateKeyvStoreAdapterOptions): KeyvStoreAdapter;
+  create(options?: CreateKeyvStoreAdapterOptions): KeyvStorageAdapter;
 }

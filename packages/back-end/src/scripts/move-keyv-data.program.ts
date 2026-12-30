@@ -6,7 +6,13 @@ import { Client, QueryResult } from 'pg';
 type KeyvRowData<Value = unknown> = {
   key: string;
   value: Value;
+  /** Only defined when the table has been created or migrated by Keyv 6 */
+  namespace?: string | null;
+  /** Only defined when the table has been created or migrated by Keyv 6 */
+  expires?: string | null;
 };
+
+const KEYV_COLUMNS = ['key', 'value', 'namespace', 'expires'] as const;
 
 export class MoveKeyvDataProgram extends Program {
   constructor() {
@@ -43,8 +49,15 @@ export class MoveKeyvDataProgram extends Program {
     ]);
 
     try {
-      const { rows }: QueryResult<KeyvRowData> =
+      const { rows, fields }: QueryResult<KeyvRowData> =
         await originPostgresClient.query('SELECT * FROM keyv');
+
+      const columns = KEYV_COLUMNS.filter((column) =>
+        fields.some(({ name }) => name === column)
+      );
+      const insertQuery = `INSERT INTO keyv (${columns.join(
+        ', '
+      )}) VALUES (${columns.map((_, index) => `$${index + 1}`).join(', ')})`;
 
       const rowsCount: number = rows.length;
       logger.log(
@@ -64,10 +77,10 @@ export class MoveKeyvDataProgram extends Program {
           logger.log(`Progress: ${achivmentOnPercent}%`);
         });
 
-        for (const { key, value } of rows) {
+        for (const row of rows) {
           await targetPostgresClient.query(
-            'INSERT INTO keyv (key, value) VALUES ($1, $2)',
-            [key, value]
+            insertQuery,
+            columns.map((column) => row[column])
           );
           incrementor.increment();
         }
